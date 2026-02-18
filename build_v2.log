@@ -1,0 +1,33 @@
+
+> new-mini-app-quickstart@0.1.0 build
+> next build
+
+   Γû▓ Next.js 15.3.4
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 39.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/8) ...
+   Generating static pages (2/8) 
+   Generating static pages (4/8) 
+   Generating static pages (6/8) 
+ Γ£ô Generating static pages (8/8)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+Γöî Γùï /                                    2.23 kB         260 kB
+Γö£ Γùï /_not-found                            986 B         103 kB
+Γö£ ╞Æ /.well-known/farcaster.json            272 B         213 kB
+Γö£ ╞Æ /api/auth                              136 B         102 kB
+Γöö Γùï /success                             1.88 kB         250 kB
++ First Load JS shared by all             102 kB
+  Γö£ chunks/4bd1b696-0d6276a61b2b84a7.js  53.2 kB
+  Γö£ chunks/684-01d6e7f64dd1a4c5.js       46.4 kB
+  Γöö other shared chunks (total)          2.17 kB
+
+
+Γùï  (Static)   prerendered as static content
+╞Æ  (Dynamic)  server-rendered on demand
+
