@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { MenuItem } from "../app/data/menu";
+import { MenuItem, getRestaurant } from "../app/data/menu";
 import { useCartStore } from "../app/store/cartStore";
 import { toast } from "sonner";
+import { formatPrice } from "../app/utils/currency";
 
 interface ItemDetailModalProps {
     item: MenuItem | null;
@@ -24,6 +25,8 @@ export default function ItemDetailModal({ item, isOpen, onClose }: ItemDetailMod
     };
 
     if (!item) return null;
+
+    const restaurant = getRestaurant(item.restaurantId);
 
     const handleAdd = () => {
         addToCart(item, quantity);
@@ -95,7 +98,7 @@ export default function ItemDetailModal({ item, isOpen, onClose }: ItemDetailMod
 
                             {/* Price badge */}
                             <div className="absolute bottom-6 left-6 bg-primary/90 backdrop-blur-sm text-primary-foreground font-bold px-4 py-2 rounded-xl text-xl shadow-lg">
-                                ${item.price.toFixed(2)}
+                                {formatPrice(item.price)}
                             </div>
                         </div>
 
@@ -114,6 +117,23 @@ export default function ItemDetailModal({ item, isOpen, onClose }: ItemDetailMod
                                     <span>{item.category}</span>
                                 </div>
                             </div>
+
+                            {/* Restaurant info */}
+                            {restaurant && (
+                                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-lg">
+                                        {restaurant.logo}
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold text-sm">{restaurant.name}</p>
+                                        <p className="text-xs text-muted-foreground">{restaurant.location}</p>
+                                    </div>
+                                    <div className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
+                                        <span className="text-yellow-400">★</span>
+                                        <span>{restaurant.rating}</span>
+                                    </div>
+                                </div>
+                            )}
 
                             <p className="text-muted-foreground leading-relaxed">
                                 {item.description}
@@ -138,7 +158,7 @@ export default function ItemDetailModal({ item, isOpen, onClose }: ItemDetailMod
                                 <div className="bg-secondary/30 rounded-2xl p-4 text-center border border-white/5">
                                     <p className="text-2xl mb-1">🔥</p>
                                     <p className="text-xs text-muted-foreground">Calories</p>
-                                    <p className="font-bold text-sm">{Math.floor(item.price * 30 + 100)}</p>
+                                    <p className="font-bold text-sm">{Math.floor(item.price * 2 + 100)}</p>
                                 </div>
                                 <div className="bg-secondary/30 rounded-2xl p-4 text-center border border-white/5">
                                     <p className="text-2xl mb-1">⏱️</p>
@@ -183,7 +203,7 @@ export default function ItemDetailModal({ item, isOpen, onClose }: ItemDetailMod
                                     onClick={handleAdd}
                                     className="flex-1 py-3.5 rounded-xl bg-secondary/50 hover:bg-secondary text-foreground font-semibold transition-all border border-white/5"
                                 >
-                                    Add to Cart — ${(item.price * quantity).toFixed(2)}
+                                    Add to Cart — {formatPrice(item.price * quantity)}
                                 </motion.button>
                                 <motion.button
                                     whileTap={{ scale: 0.97 }}

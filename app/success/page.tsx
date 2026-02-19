@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { useCartStore, OrderRecord } from "../store/cartStore";
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { formatPrice } from '../utils/currency';
 
 export default function Success() {
   const { orders } = useCartStore();
@@ -27,7 +28,7 @@ export default function Success() {
   const handleShare = async () => {
     try {
       const itemCount = latestOrder?.items.length ?? 0;
-      const text = `I just ordered ${itemCount} futuristic ${itemCount === 1 ? 'dish' : 'dishes'} from ${minikitConfig.miniapp.name.toUpperCase()}! 🍔🍣✨`;
+      const text = `I just ordered ${itemCount} ${itemCount === 1 ? 'dish' : 'dishes'} from ${minikitConfig.miniapp.name.toUpperCase()}! 🍽️🇿🇲✨`;
 
       const result = await composeCastAsync({
         text: text,
@@ -77,7 +78,7 @@ export default function Success() {
           )}
 
           <p className="text-muted-foreground mb-6 leading-relaxed">
-            Your quantum culinary experience is being prepared. Estimated arrival: <span className="font-mono text-foreground">15 mins</span>.
+            Your order is being prepared. Estimated arrival: <span className="font-mono text-foreground">15 mins</span>.
           </p>
 
           {/* Order Summary */}
@@ -95,17 +96,21 @@ export default function Success() {
                     <span className="truncate flex-1 mr-2">
                       <span className="text-muted-foreground">{item.quantity}×</span> {item.name}
                     </span>
-                    <span className="font-medium shrink-0 tabular-nums">${(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-medium shrink-0 tabular-nums">{formatPrice(item.price * item.quantity)}</span>
                   </div>
                 ))}
               </div>
               <div className="flex justify-between items-center text-xs text-muted-foreground pt-2 border-t border-white/10">
                 <span>Delivery Fee</span>
-                <span>${latestOrder.deliveryFee.toFixed(2)}</span>
+                <span>{formatPrice(latestOrder.deliveryFee)}</span>
+              </div>
+              <div className="flex justify-between items-center text-xs text-muted-foreground pt-1">
+                <span>Service Fee</span>
+                <span>{formatPrice(latestOrder.serviceFee)}</span>
               </div>
               <div className="flex justify-between items-center font-bold pt-2 mt-2 border-t border-white/10">
                 <span>Total</span>
-                <span className="text-primary">${latestOrder.total.toFixed(2)}</span>
+                <span className="text-primary">{formatPrice(latestOrder.total)}</span>
               </div>
             </motion.div>
           )}

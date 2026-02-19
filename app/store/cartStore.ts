@@ -11,6 +11,7 @@ export interface OrderRecord {
     items: CartItem[];
     subtotal: number;
     deliveryFee: number;
+    serviceFee: number;
     total: number;
     timestamp: number;
 }
@@ -33,7 +34,8 @@ interface CartState {
     getOrders: () => OrderRecord[];
 }
 
-const DELIVERY_FEE = 2.99;
+export const DELIVERY_FEE = 25;
+export const SERVICE_FEE_RATE = 0.05; // 5% platform fee
 
 export const useCartStore = create<CartState>()(
     persist(
@@ -86,12 +88,14 @@ export const useCartStore = create<CartState>()(
                 if (items.length === 0) return null;
 
                 const subtotal = getCartTotal();
+                const serviceFee = Math.round(subtotal * SERVICE_FEE_RATE * 100) / 100;
                 const order: OrderRecord = {
                     id: `DD-${Date.now().toString(36).toUpperCase()}`,
                     items: [...items],
                     subtotal,
                     deliveryFee: DELIVERY_FEE,
-                    total: subtotal + DELIVERY_FEE,
+                    serviceFee,
+                    total: subtotal + DELIVERY_FEE + serviceFee,
                     timestamp: Date.now(),
                 };
 

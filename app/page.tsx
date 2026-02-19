@@ -77,7 +77,7 @@ export default function Home() {
             </div>
             <div className={`flex flex-col transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0 md:opacity-100"}`}>
               <h1 className="text-lg font-bold leading-none">{minikitConfig.miniapp.name}</h1>
-              <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest">Future Food</span>
+              <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest">Zambia&apos;s Food Hub</span>
             </div>
           </div>
 
@@ -127,7 +127,7 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto px-4">
-        {/* Modern Hero Section */}
+        {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -140,13 +140,13 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-primary mb-4 backdrop-blur-sm"
             >
-              <span>✨</span> {menuItems.length} Items Available
+              <span>🇿🇲</span> {menuItems.length} Dishes from Lusaka&apos;s Best
             </motion.div>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-tight">
-              Taste the <span className="text-gradient">Future</span>
+              Taste <span className="text-gradient">Zambia</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-              Experience the next generation of gastronomy. Molecular ingredients, quantum flavors, delivered in nanoseconds.
+              Discover the best of Zambian cuisine. From nshima to T-bone steaks — delivered straight to your door.
             </p>
           </div>
 
@@ -224,8 +224,28 @@ export default function Home() {
           </motion.div>
         )}
 
+        {/* Add Your Restaurant CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 p-6 rounded-2xl bg-gradient-to-r from-primary/10 to-purple-500/10 border border-primary/10 text-center"
+        >
+          <h3 className="text-lg font-bold mb-2">Own a Restaurant? 🍳</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            List your restaurant on DineDash and reach thousands of hungry customers across Zambia.
+          </p>
+          <Link
+            href="/register"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+            Add Your Restaurant
+          </Link>
+        </motion.div>
+
         {/* Footer */}
-        <footer className="mt-20 mb-4 py-8 border-t border-white/5 text-center">
+        <footer className="mt-12 mb-4 py-8 border-t border-white/5 text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm">
               D
@@ -236,7 +256,7 @@ export default function Home() {
             {minikitConfig.miniapp.description}
           </p>
           <p className="text-xs text-muted-foreground/60">
-            Built on Farcaster • Powered by quantum cuisine
+            Built on Farcaster • Serving Zambia 🇿🇲
           </p>
         </footer>
       </main>

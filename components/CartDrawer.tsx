@@ -2,8 +2,9 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { useCartStore } from '../app/store/cartStore';
+import { useCartStore, DELIVERY_FEE, SERVICE_FEE_RATE } from '../app/store/cartStore';
 import { useRouter } from 'next/navigation';
+import { formatPrice } from '../app/utils/currency';
 
 export default function CartDrawer() {
     const {
@@ -20,9 +21,10 @@ export default function CartDrawer() {
     } = useCartStore();
     const router = useRouter();
 
-    const deliveryFee = items.length > 0 ? 2.99 : 0;
+    const deliveryFee = items.length > 0 ? DELIVERY_FEE : 0;
     const subtotal = getCartTotal();
-    const total = subtotal + deliveryFee;
+    const serviceFee = Math.round(subtotal * SERVICE_FEE_RATE * 100) / 100;
+    const total = subtotal + deliveryFee + serviceFee;
 
     const handleCheckout = () => {
         setConfirming(true);
@@ -122,7 +124,7 @@ export default function CartDrawer() {
                                         <div className="flex-1 flex flex-col justify-between">
                                             <div>
                                                 <h4 className="font-bold text-sm leading-tight mb-1">{item.name}</h4>
-                                                <p className="text-primary font-bold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
+                                                <p className="text-primary font-bold text-sm">{formatPrice(item.price * item.quantity)}</p>
                                             </div>
 
                                             {!isConfirming ? (
@@ -143,7 +145,7 @@ export default function CartDrawer() {
                                                 </div>
                                             ) : (
                                                 <p className="text-xs text-muted-foreground self-end tabular-nums">
-                                                    {item.quantity} × ${item.price.toFixed(2)}
+                                                    {item.quantity} × {formatPrice(item.price)}
                                                 </p>
                                             )}
                                         </div>
@@ -157,15 +159,19 @@ export default function CartDrawer() {
                             <div className="space-y-3 mb-6">
                                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                                     <span>Subtotal</span>
-                                    <span>${subtotal.toFixed(2)}</span>
+                                    <span>{formatPrice(subtotal)}</span>
                                 </div>
                                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                                     <span>Delivery Fee</span>
-                                    <span>${deliveryFee.toFixed(2)}</span>
+                                    <span>{formatPrice(deliveryFee)}</span>
+                                </div>
+                                <div className="flex justify-between items-center text-sm text-muted-foreground">
+                                    <span>Service Fee (5%)</span>
+                                    <span>{formatPrice(serviceFee)}</span>
                                 </div>
                                 <div className="flex justify-between items-center text-xl font-bold pt-3 border-t border-white/10">
                                     <span>Total</span>
-                                    <span className="text-primary">${total.toFixed(2)}</span>
+                                    <span className="text-primary">{formatPrice(total)}</span>
                                 </div>
                             </div>
 

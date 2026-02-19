@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { MenuItem } from '../app/data/menu';
+import { MenuItem, getRestaurant } from '../app/data/menu';
 import { useCartStore } from '../app/store/cartStore';
 import { toast } from 'sonner';
+import { formatPrice } from '../app/utils/currency';
 
 interface FoodCardProps {
     item: MenuItem;
@@ -14,6 +15,7 @@ interface FoodCardProps {
 
 export default function FoodCard({ item, index = 0, onViewDetail }: FoodCardProps) {
     const addToCart = useCartStore((state) => state.addToCart);
+    const restaurant = getRestaurant(item.restaurantId);
 
     const handleAdd = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -65,12 +67,22 @@ export default function FoodCard({ item, index = 0, onViewDetail }: FoodCardProp
                         <p className="text-white/60 text-xs line-clamp-1">{item.category} • {item.prepTime}</p>
                     </div>
                     <div className="bg-primary/90 backdrop-blur-sm text-primary-foreground font-bold px-3 py-1.5 rounded-lg text-sm shadow-lg">
-                        ${item.price.toFixed(2)}
+                        {formatPrice(item.price)}
                     </div>
                 </div>
             </div>
 
-            <div className="p-5 flex flex-col flex-1 gap-4">
+            <div className="p-5 flex flex-col flex-1 gap-3">
+                {/* Restaurant info */}
+                {restaurant && (
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <span>{restaurant.logo}</span>
+                        <span className="font-medium text-foreground/80">{restaurant.name}</span>
+                        <span className="text-white/20">•</span>
+                        <span>{restaurant.location}</span>
+                    </div>
+                )}
+
                 <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed flex-1">
                     {item.description}
                 </p>

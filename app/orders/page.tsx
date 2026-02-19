@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCartStore, OrderRecord } from "../store/cartStore";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
+import { formatPrice } from "../utils/currency";
 
 export default function OrdersPage() {
     const getOrders = useCartStore((state) => state.getOrders);
@@ -54,7 +55,7 @@ export default function OrdersPage() {
                         </div>
                         <h2 className="text-xl font-bold mb-2">No orders yet</h2>
                         <p className="text-muted-foreground mb-6 text-sm max-w-xs">
-                            Your order history will appear here after your first quantum culinary experience.
+                            Your order history will appear here after your first order.
                         </p>
                         <button
                             onClick={() => router.push("/")}
@@ -100,7 +101,7 @@ export default function OrdersPage() {
                                                 <span className="text-muted-foreground">
                                                     <span className="text-foreground font-medium">{item.quantity}×</span> {item.name}
                                                 </span>
-                                                <span className="font-medium tabular-nums">${(item.price * item.quantity).toFixed(2)}</span>
+                                                <span className="font-medium tabular-nums">{formatPrice(item.price * item.quantity)}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -108,9 +109,9 @@ export default function OrdersPage() {
                                     {/* Totals */}
                                     <div className="pt-2 border-t border-white/5 flex justify-between items-center">
                                         <span className="text-xs text-muted-foreground">
-                                            {order.items.reduce((sum, i) => sum + i.quantity, 0)} items · incl. ${order.deliveryFee.toFixed(2)} delivery
+                                            {order.items.reduce((sum, i) => sum + i.quantity, 0)} items · incl. {formatPrice(order.deliveryFee)} delivery + {formatPrice(order.serviceFee ?? 0)} fee
                                         </span>
-                                        <span className="font-bold text-primary">${order.total.toFixed(2)}</span>
+                                        <span className="font-bold text-primary">{formatPrice(order.total)}</span>
                                     </div>
                                 </motion.div>
                             ))}
